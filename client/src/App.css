@@ -1,0 +1,594 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* 1. GLOBAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: #F4F0FF;
+    color: #30234A;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s ease;
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    outline: none;
+}
+
+/* 2. NAVBAR */
+
+.navbar {
+    width: 100%;
+    padding: 18px 7%;
+    background: #50318F;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(80,49,143,0.15);
+}
+
+.navbar h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.navbar div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar a {
+    color: white;
+    font-size: 14px;
+}
+
+/* 3. COMMON BUTTONS */
+
+button {
+    background: #6C4AB6;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #50318F;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 4. HOME PAGE */
+
+.google-home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #F4F0FF, #E5DAFA);
+}
+
+.google-navbar {
+    width: 100%;
+    padding: 20px 7%;
+    background: #50318F;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.google-navbar h2 {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.google-home .google-navbar button {
+    width: auto;
+    margin: 0;
+}
+
+.nav-login {
+    background: white;
+    color: #50318F;
+}
+
+.nav-signup {
+    background: #8B68D1;
+    color: white;
+}
+
+.google-main {
+    flex: 1;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.main-logo {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.google-main h1 {
+    color: #50318F;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.google-main > p {
+    color: #76678F;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.medicine-search {
+    width: 90%;
+    max-width: 580px;
+    min-height: 55px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #D8C9F2;
+    border-radius: 30px;
+    color: #76678F;
+    box-shadow: 0 3px 12px rgba(80,49,143,0.08);
+}
+
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.google-home .home-buttons button {
+    width: auto;
+    min-width: 130px;
+    margin: 0;
+}
+
+.home-features {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 70px;
+}
+
+.home-features div {
+    width: 240px;
+    padding: 25px 20px;
+    background: white;
+    border: 1px solid #E5DAFA;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(80,49,143,0.08);
+    text-align: center;
+}
+
+.home-features span {
+    font-size: 35px;
+}
+
+.home-features h3 {
+    color: #50318F;
+    margin: 15px 0 10px;
+    font-size: 17px;
+}
+
+.home-features p {
+    color: #76678F;
+    font-size: 13px;
+}
+
+.google-footer {
+    background: #E5DAFA;
+    color: #50318F;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+}
+
+/* 5. FORM STYLES */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #D8C9F2;
+    border-radius: 9px;
+    background: #FAF8FF;
+    color: #30234A;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #8B68D1;
+    box-shadow: 0 0 0 3px rgba(139,104,209,0.12);
+}
+
+label {
+    display: block;
+    color: #50318F;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* 6. LOGIN PAGE */
+
+.auth-container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(80,49,143,0.12);
+}
+
+.auth-card h1,
+.auth-card h2 {
+    color: #50318F;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.auth-card p {
+    text-align: center;
+    color: #76678F;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+/* 7. REGISTER PAGE */
+
+.register-container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(80,49,143,0.12);
+}
+
+.register-card h1,
+.register-card h2 {
+    text-align: center;
+    color: #50318F;
+    margin-bottom: 20px;
+}
+
+.register-card button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.register-card p {
+    text-align: center;
+    color: #76678F;
+    margin-top: 18px;
+}
+
+/* 8. MEDICINE DASHBOARD */
+
+.dashboard-container,
+.dashboard {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(80,49,143,0.08);
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, #6C4AB6, #50318F);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-header h1 {
+    font-size: 26px;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #E5DAFA;
+    font-size: 14px;
+}
+
+.dashboard-header button {
+    background: white;
+    color: #50318F;
+}
+
+/* 9. ADD MEDICINE FORM */
+
+.medicine-form {
+    background: white;
+    padding: 28px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(80,49,143,0.08);
+}
+
+.medicine-form h2 {
+    color: #50318F;
+    margin-bottom: 20px;
+}
+
+.medicine-form button {
+    margin-top: 20px;
+}
+
+/* 10. MEDICINE LIST */
+
+.medicine-list {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(80,49,143,0.08);
+}
+
+.medicine-list h2 {
+    color: #50318F;
+    margin-bottom: 20px;
+}
+
+.medicine-card {
+    background: #FAF8FF;
+    border: 1px solid #E5DAFA;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+    transition: 0.3s ease;
+}
+
+.medicine-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(80,49,143,0.10);
+}
+
+.medicine-card h3 {
+    color: #50318F;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.medicine-card p {
+    color: #76678F;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.medicine-card button {
+    margin: 12px 8px 0 0;
+}
+
+/* 11. MEDICINE STATUS */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge.pending {
+    background: #FFF2D9;
+    color: #A36B00;
+}
+
+.status-badge.taken {
+    background: #E4F6EC;
+    color: #25834B;
+}
+
+/* 12. EDIT MEDICINE */
+
+.edit-medicine-container {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(80,49,143,0.10);
+}
+
+.edit-medicine-container h2 {
+    color: #50318F;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.edit-medicine-container button {
+    margin-top: 20px;
+}
+
+/* 13. ACTION BUTTONS */
+
+.edit-btn {
+    background: #E5DAFA;
+    color: #50318F;
+}
+
+.edit-btn:hover {
+    background: #D4C3F2;
+}
+
+.delete-btn {
+    background: #FCE8EC;
+    color: #C03952;
+}
+
+.delete-btn:hover {
+    background: #F7D2DA;
+}
+
+.taken-btn {
+    background: #25834B;
+    color: white;
+}
+
+.taken-btn:hover {
+    background: #176B39;
+}
+
+/* 14. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .home-features {
+        margin-top: 45px;
+    }
+
+    .navbar {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .google-navbar {
+        padding: 15px;
+    }
+
+    .google-main {
+        padding: 50px 15px;
+    }
+
+    .google-main h1 {
+        font-size: 27px;
+    }
+
+    .main-logo {
+        font-size: 42px;
+    }
+
+    .home-features {
+        margin-top: 40px;
+    }
+
+    .home-features div {
+        width: 90%;
+    }
+
+    .home-buttons {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-container,
+    .dashboard {
+        width: 94%;
+        padding: 16px;
+        margin: 20px auto;
+    }
+
+    .dashboard-header {
+        padding: 22px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 21px;
+    }
+
+    .medicine-form,
+    .medicine-list {
+        padding: 18px;
+    }
+
+    .medicine-card {
+        padding: 16px;
+    }
+
+    .auth-card,
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .edit-medicine-container {
+        width: 94%;
+        padding: 22px 18px;
+    }
+}

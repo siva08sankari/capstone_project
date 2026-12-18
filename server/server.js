@@ -290,6 +290,7 @@ app.get("/status", async (req, res) => {
 const UserSchema = new mongoose.Schema({
     name: String,
     email: String,
+    password: String,
     createdAt: {
         type: Date,
         default: Date.now
@@ -299,63 +300,54 @@ const UserSchema = new mongoose.Schema({
 // 17. Create User Model
 
 const Users = mongoose.model("User", UserSchema, "Users");
-// 18. Add User
+
+// 18. Register User
 
 app.post("/Users", async (req, res) => {
     try {
         const user = new Users(req.body);
-        const result = await user.save();
-        res.json(result);
+        await user.save();
+        res.status(201).json(user);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        res.status(500).json({
+            error: error.message
+        });
     }
 });
+// 19. Login User
 
-// 19. Fetch All Users
-
-app.get("/Users", async (req, res) => {
+app.post("/Users/login", async (req, res) => {
     try {
-        const result = await Users.find();
-        res.json(result);
+        const { email, password } = req.body;
+
+        const user = await Users.findOne({
+            email: email
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        if (user.password !== password) {
+            return res.status(401).json({
+                message: "Invalid password"
+            });
+        }
+
+        res.json({
+            message: "Login successful",
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email
+            }
+        });
+
     } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
-// 20. Fetch User by ID
-
-app.get("/Users/:id", async (req, res) => {
-    try {
-        const result = await Users.findById(req.params.id);
-        if (!result) return res.status(404).json({ error: "User not found" });
-        res.json(result);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
-// 21. Update User
-
-app.put("/Users/:id", async (req, res) => {
-    try {
-        const result = await Users.findByIdAndUpdate(
-            req.params.id, req.body, { new: true }
-        );
-        if (!result) return res.status(404).json({ error: "User not found" });
-        res.json(result);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
-// 22. Delete User
-
-app.delete("/Users/:id", async (req, res) => {
-    try {
-        const result = await Users.findByIdAndDelete(req.params.id);
-        if (!result) return res.status(404).json({ error: "User not found" });
-        res.send("User deleted successfully");
-    } catch (error) {
-        res.status(500).json({ error: error.message });
+        res.status(500).json({
+            error: error.message
+        });
     }
 });
