@@ -2,6 +2,12 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
+import {
+    fetchAllMedicines,
+    addMedicineToDB,
+    deleteMedicineFromDB
+} from "../services/apiServer";
+
 function MedicineDashboard() {
 
     const navigate = useNavigate();
@@ -13,21 +19,13 @@ function MedicineDashboard() {
     const [date, setDate] = useState("");
     const [time, setTime] = useState("");
     const [notes, setNotes] = useState("");
-    const[status,setstatus] = useState("");
-
+    const [status, setStatus] = useState("Pending");
 
     // Get all medicines
     const fetchMedicines = async () => {
         try {
-            const response = await fetch(
-                "http://localhost:5000/Medicines"
-            );
-
-            const data = await response.json();
-
-            if (response.ok) {
-                setMedicines(data);
-            }
+            const data = await fetchAllMedicines();
+            setMedicines(data);
 
         } catch (error) {
             console.log(error);
@@ -46,7 +44,7 @@ function MedicineDashboard() {
         setDate("");
         setTime("");
         setNotes("");
-        setstatus("");
+        setStatus("Pending");
     };
 
     // Add medicine
@@ -63,28 +61,15 @@ function MedicineDashboard() {
         };
 
         try {
-            const response = await fetch(
-                "http://localhost:5000/Medicines",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(medicine)
-                }
-            );
+            await addMedicineToDB(medicine);
 
-            if (response.ok) {
-                alert("Medicine added successfully!");
-                clearForm();
-                fetchMedicines();
-            } else {
-                alert("Medicine adding failed");
-            }
+            alert("Medicine added successfully!");
+            clearForm();
+            fetchMedicines();
 
         } catch (error) {
             console.log(error);
-            alert("Backend connection failed");
+            alert("Medicine adding failed");
         }
     };
 
@@ -100,23 +85,14 @@ function MedicineDashboard() {
         }
 
         try {
-            const response = await fetch(
-                `http://localhost:5000/Medicines/${id}`,
-                {
-                    method: "DELETE"
-                }
-            );
+            await deleteMedicineFromDB(id);
 
-            if (response.ok) {
-                alert("Medicine deleted successfully!");
-                fetchMedicines();
-            } else {
-                alert("Delete failed");
-            }
+            alert("Medicine deleted successfully!");
+            fetchMedicines();
 
         } catch (error) {
             console.log(error);
-            alert("Backend connection failed");
+            alert("Delete failed");
         }
     };
 
@@ -169,11 +145,14 @@ function MedicineDashboard() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                 />
-                 <select value={status} onChange={(e) => setstatus(e.target.value)}>
-                  <option>Pending</option>
-                  <option>Taken</option>
-                
-                 </select>
+
+                <select
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                >
+                    <option value="Pending">Pending</option>
+                    <option value="Taken">Taken</option>
+                </select>
 
                 <button type="submit">
                     Add Medicine

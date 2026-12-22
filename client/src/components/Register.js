@@ -1,47 +1,39 @@
 
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
+import { registerUserToDB } from "../services/apiServer";
 
 function Register() {
-
-    const navigate = useNavigate();
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    const registerUser = async (e) => {
+    const navigate = useNavigate();
+
+    const handleRegister = async (e) => {
         e.preventDefault();
 
+        const user = {
+            name,
+            email,
+            password
+        };
+
         try {
-            const response = await fetch(
-                "http://localhost:5000/Users",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        name,
-                        email,
-                        password
-                    })
-                }
-            );
+            await registerUserToDB(user);
 
-            const data = await response.json();
-
-            if (response.ok) {
-                alert("Registration successful!");
-                navigate("/login");
-            } else {
-                alert(data.error || "Registration failed");
-            }
+            alert("Registration Successful!");
+            navigate("/login");
 
         } catch (error) {
-            alert("Backend connection failed");
             console.log(error);
+
+            alert(
+                error.response?.data?.message ||
+                "Registration Failed!"
+            );
         }
     };
 
@@ -50,7 +42,7 @@ function Register() {
 
             <h2>User Registration</h2>
 
-            <form onSubmit={registerUser}>
+            <form onSubmit={handleRegister}>
 
                 <input
                     type="text"
@@ -76,13 +68,17 @@ function Register() {
                     required
                 />
 
-                <button type="submit">Register</button>
+                <button type="submit">
+                    Register
+                </button>
 
             </form>
 
             <p>
                 Already have an account?
-                <Link to="/login"> Login</Link>
+                <button onClick={() => navigate("/login")}>
+                    Login
+                </button>
             </p>
 
         </div>

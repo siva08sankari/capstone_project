@@ -2,6 +2,11 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
+import {
+    fetchMedicineById,
+    updateMedicineInDB
+} from "../services/apiServer";
+
 function EditMedicine() {
 
     const { id } = useParams();
@@ -12,35 +17,26 @@ function EditMedicine() {
     const [date, setDate] = useState("");
     const [time, setTime] = useState("");
     const [notes, setNotes] = useState("");
-    const [status,setstatus] =useState("");
+    const [status, setStatus] = useState("Pending");
 
     // Get medicine details
     useEffect(() => {
 
         const fetchMedicine = async () => {
             try {
-                const response = await fetch(
-                    `http://localhost:5000/Medicines/${id}`
-                );
-
-                if (!response.ok) {
-                    alert("Medicine not found");
-                    navigate("/dashboard");
-                    return;
-                }
-
-                const data = await response.json();
+                const data = await fetchMedicineById(id);
 
                 setMedicineName(data.medicineName || "");
                 setDosage(data.dosage || "");
                 setDate(data.date ? data.date.slice(0, 10) : "");
                 setTime(data.time || "");
                 setNotes(data.notes || "");
-                setstatus(data.status||"Pending")
+                setStatus(data.status || "Pending");
 
             } catch (error) {
                 console.log(error);
-                alert("Backend connection failed");
+                alert("Medicine not found");
+                navigate("/dashboard");
             }
         };
 
@@ -49,7 +45,7 @@ function EditMedicine() {
     }, [id, navigate]);
 
     // Update medicine
-    const updateMedicine = async (e) => {
+    const handleUpdate = async (e) => {
         e.preventDefault();
 
         const medicine = {
@@ -62,27 +58,14 @@ function EditMedicine() {
         };
 
         try {
-            const response = await fetch(
-                `http://localhost:5000/Medicines/${id}`,
-                {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(medicine)
-                }
-            );
+            await updateMedicineInDB(id, medicine);
 
-            if (response.ok) {
-                alert("Medicine updated successfully!");
-                navigate("/dashboard");
-            } else {
-                alert("Update failed");
-            }
+            alert("Medicine updated successfully!");
+            navigate("/dashboard");
 
         } catch (error) {
             console.log(error);
-            alert("Backend connection failed");
+            alert("Update failed");
         }
     };
 
@@ -91,8 +74,9 @@ function EditMedicine() {
 
             <h2>✏️ Edit Medicine</h2>
 
-            <form onSubmit={updateMedicine}>
+            <form onSubmit={handleUpdate}>
 
+                <label>Medicine Name</label>
                 <input
                     type="text"
                     placeholder="Medicine Name"
@@ -101,6 +85,7 @@ function EditMedicine() {
                     required
                 />
 
+                <label>Dosage</label>
                 <input
                     type="text"
                     placeholder="Dosage"
@@ -109,6 +94,7 @@ function EditMedicine() {
                     required
                 />
 
+                <label>Date</label>
                 <input
                     type="date"
                     value={date}
@@ -116,6 +102,7 @@ function EditMedicine() {
                     required
                 />
 
+                <label>Time</label>
                 <input
                     type="time"
                     value={time}
@@ -123,16 +110,21 @@ function EditMedicine() {
                     required
                 />
 
+                <label>Notes</label>
                 <input
                     type="text"
                     placeholder="Notes"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                /> 
-                <select value={status} onChange={(e) => setstatus(e.target.value)}>
-                  <option>Pending</option>
-                  <option>Taken</option>
-          
+                />
+
+                <label>Status</label>
+                <select
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                >
+                    <option value="Pending">Pending</option>
+                    <option value="Taken">Taken</option>
                 </select>
 
                 <button type="submit">

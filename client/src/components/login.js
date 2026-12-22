@@ -1,5 +1,8 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+import { loginUser } from "../services/apiServer";
 
 function Login() {
 
@@ -8,40 +11,35 @@ function Login() {
 
     const navigate = useNavigate();
 
-    const loginUser = async (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
 
         try {
-            const response = await fetch("http://localhost:5000/Users/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    email,
-                    password
-                })
-            });
 
-            const data = await response.json();
+            const user = {
+                email,
+                password
+            };
 
-            if (response.ok) {
-                alert("Login Successful!");
-                navigate("/dashboard");
-            } else {
-                alert(data.message);
-            }
+            await loginUser(user);
+
+            alert("Login Successful!");
+            navigate("/dashboard");
 
         } catch (error) {
-            alert("Backend connection failed!");
+
+            console.log(error);
+            alert(error.response?.data?.message || "Login Failed!");
+
         }
     };
 
     return (
         <div className="container">
+
             <h2>User Login</h2>
 
-            <form onSubmit={loginUser}>
+            <form onSubmit={handleLogin}>
 
                 <input
                     type="email"
@@ -59,9 +57,12 @@ function Login() {
                     required
                 />
 
-                <button type="submit">Login</button>
+                <button type="submit">
+                    Login
+                </button>
 
             </form>
+
         </div>
     );
 }
