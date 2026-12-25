@@ -1,88 +1,81 @@
-
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-
+﻿import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { registerUserToDB } from "../services/apiServer";
 
 function Register() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-    const navigate = useNavigate();
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
 
-    const handleRegister = async (e) => {
-        e.preventDefault();
+    try {
+      await registerUserToDB({ name, email, password });
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err.message || "Registration failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        const user = {
-            name,
-            email,
-            password
-        };
+  return (
+    <div className="register-container">
+      <div className="register-card">
+        <h2>Create Account</h2>
 
-        try {
-            await registerUserToDB(user);
+        <form onSubmit={handleRegister}>
+          <label htmlFor="name">Name</label>
+          <input
+            id="name"
+            type="text"
+            placeholder="Enter name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
 
-            alert("Registration Successful!");
-            navigate("/login");
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-        } catch (error) {
-            console.log(error);
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter password (min 6 characters)"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            minLength={6}
+            required
+          />
 
-            alert(
-                error.response?.data?.message ||
-                "Registration Failed!"
-            );
-        }
-    };
+          {error && <p style={{ color: "#C03952", marginTop: "12px" }}>{error}</p>}
 
-    return (
-        <div className="container">
+          <button type="submit" disabled={loading}>
+            {loading ? "Creating account..." : "Register"}
+          </button>
+        </form>
 
-            <h2>User Registration</h2>
-
-            <form onSubmit={handleRegister}>
-
-                <input
-                    type="text"
-                    placeholder="Enter Name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                />
-
-                <input
-                    type="email"
-                    placeholder="Enter Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
-
-                <input
-                    type="password"
-                    placeholder="Enter Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
-
-                <button type="submit">
-                    Register
-                </button>
-
-            </form>
-
-            <p>
-                Already have an account?
-                <button onClick={() => navigate("/login")}>
-                    Login
-                </button>
-            </p>
-
-        </div>
-    );
+        <p>
+          Already have an account? <Link to="/login">Login</Link>
+        </p>
+      </div>
+    </div>
+  );
 }
 
 export default Register;

@@ -1,70 +1,69 @@
-
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-
+﻿import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../services/apiServer";
 
 function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-    const navigate = useNavigate();
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
 
-    const handleLogin = async (e) => {
-        e.preventDefault();
+    try {
+      await loginUser({ email, password });
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err.message || "Login failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        try {
+  return (
+    <div className="auth-container">
+      <div className="auth-card">
+        <h2>User Login</h2>
 
-            const user = {
-                email,
-                password
-            };
+        <form onSubmit={handleLogin}>
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-            await loginUser(user);
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-            alert("Login Successful!");
-            navigate("/dashboard");
+          {error && <p style={{ color: "#C03952", marginTop: "12px" }}>{error}</p>}
 
-        } catch (error) {
+          <button type="submit" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
 
-            console.log(error);
-            alert(error.response?.data?.message || "Login Failed!");
-
-        }
-    };
-
-    return (
-        <div className="container">
-
-            <h2>User Login</h2>
-
-            <form onSubmit={handleLogin}>
-
-                <input
-                    type="email"
-                    placeholder="Enter Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
-
-                <input
-                    type="password"
-                    placeholder="Enter Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
-
-                <button type="submit">
-                    Login
-                </button>
-
-            </form>
-
-        </div>
-    );
+        <p>
+          New here? <Link to="/register">Create an account</Link>
+        </p>
+      </div>
+    </div>
+  );
 }
 
 export default Login;
