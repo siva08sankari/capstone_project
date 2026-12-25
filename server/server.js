@@ -8,7 +8,7 @@ const jwt = require("jsonwebtoken");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const MONGO_URI = process.env.MONGO_URI || "mongodb+srv://sivasankariskmmvv_db_user:b9VeFmk6Xo7mfIlS@cluster0.hql9wym.mongodb.net/MedicineReminder";
+const MONGO_URI = process.env.MONGO_URI || "mongodb+srv://sivasankariskmmvv_db_user:dsaDXukjMGXUdAr5@cluster0.hql9wym.mongodb.net/MedicineReminder";
 const JWT_SECRET = process.env.JWT_SECRET || "dev_secret_change_me";
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "7d";
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:3000";
